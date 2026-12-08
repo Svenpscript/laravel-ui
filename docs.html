@@ -120,11 +120,11 @@ init();</code></pre><p>Voeg vervolgens dit modulescript toe vlak voor <code>&lt;
   &lt;/select&gt;
 &lt;/label&gt;</code></pre><p>Voor een eigen palet open je de <a href="theme.html">thema-editor</a>, kies je basiskleuren en download je de CSS. Bewaar het bestand bijvoorbeeld als <code>assets/theme.css</code> en laad het na minicss, zoals in stap 4. De export bevat zowel licht als donker. Je kopieert de editor of kleur-JavaScriptmodule niet naar je website.</p><p>Wil je verschillende kleurversies, exporteer dan bijvoorbeeld <code>school-thema.css</code> en <code>project-thema.css</code>. Kies de gewenste stylesheet per pagina of project. Het frameworkbestand blijft hetzelfde; laad niet meerdere complete kleurthema's tegelijk. Zonder eigen thema gebruik je het meegeleverde standaardpalet.</p>
       <h3>6. Frameworkversie, themaversie en browsercache</h3>
-      <p>Deze projectversie is <strong>minicss 0.1.0</strong>, gebaseerd op Pico CSS 2.1.1. De minificatie is geen andere versie: <code>minicss.css</code> en <code>minicss.min.css</code> hebben dezelfde werking. Een eigen kleurthema krijgt niet automatisch een versienummer; dat beheer je zelf.</p><p>Je kunt een versie aan de URL toevoegen. Zo krijgt een aangepast bestand een nieuwe URL en blijft de browser geen eerder gecachte kopie gebruiken. Een voorbeeld met de frameworkversie en een eigen themaversie:</p>
-<pre><code>&lt;script src="/assets/minicss/theme-init.js?v=0.1.0"&gt;&lt;/script&gt;
-&lt;link rel="stylesheet" href="/assets/minicss/minicss.min.css?v=0.1.0"&gt;
+      <p>Deze projectversie is <strong>minicss 0.1.1</strong>, gebaseerd op Pico CSS 2.1.1. De minificatie is geen andere versie: <code>minicss.css</code> en <code>minicss.min.css</code> hebben dezelfde werking. Een eigen kleurthema krijgt niet automatisch een versienummer; dat beheer je zelf.</p><p>Je kunt een versie aan de URL toevoegen. Zo krijgt een aangepast bestand een nieuwe URL en blijft de browser geen eerder gecachte kopie gebruiken. Een voorbeeld met de frameworkversie en een eigen themaversie:</p>
+<pre><code>&lt;script src="/assets/minicss/theme-init.js?v=0.1.1"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="/assets/minicss/minicss.min.css?v=0.1.1"&gt;
 &lt;link rel="stylesheet" href="/assets/theme.css?v=2026-11-08-1"&gt;
-&lt;script type="module" src="/assets/app.js?v=2026-11-08-1"&gt;&lt;/script&gt;</code></pre><p>Als je dit gebruikt, zet je het frameworkversienummer ook op de import in app.js:</p><pre><code>import { init } from '/assets/minicss/minicss.js?v=0.1.0';
+&lt;script type="module" src="/assets/app.js?v=2026-11-08-1"&gt;&lt;/script&gt;</code></pre><p>Als je dit gebruikt, zet je het frameworkversienummer ook op de import in app.js:</p><pre><code>import { init } from '/assets/minicss/minicss.js?v=0.1.1';
 
 init();</code></pre><p>Verhoog de themaversie wanneer je een nieuwe export plaatst en de appversie wanneer je eigen scripts wijzigen. Kopieer bij een frameworkupdate de bij elkaar horende CSS- en JavaScriptbestanden samen en pas hun versie-URL's aan. Controleer daarna je eigen thema; genereer het opnieuw wanneer nieuwe kleurvariabelen nodig zijn. Gebruik je al een assetbundler met bestandsnamen op basis van de inhoud, dan verzorgt die de cachevernieuwing en hoef je geen versiequery toe te voegen.</p>
     </section>
@@ -221,7 +221,7 @@ init();</code></pre><p>Verhoog de themaversie wanneer je een nieuwe export plaat
   &lt;/div&gt;
 &lt;/footer&gt;</code></pre>
     </section>
-    <section id="variabelen"><h2>Gericht aanpassen</h2><pre><code>:root { --mini-content-width: 76rem; --mini-radius: .6rem; }
+    <section id="variabelen"><h2>Gericht aanpassen</h2><pre><code>:root { --mini-content-width: 76rem; --mini-radius: .6rem; --mini-checkbox-radius: .2rem; }
 form.grid { --mini-grid-min: 14rem; --mini-grid-gap: 1rem; }
 main { --mini-sidebar-width: 17rem; }</code></pre><p>Breedte, tussenruimte, lettergrootte, afronding en kleuren zijn afzonderlijk instelbaar. Je kunt deze waarden in je stylesheet zetten; inline style is geen vereiste. Zie de <a href="README.md">volledige variabelenlijst</a>.</p></section>
     <section id="javascript"><h2>Bediening zonder dubbele haken</h2><p>Initialiseer de kleine modules alleen waar nodig. Een menuknop gebruikt aria-controls om naar de menulijst in dezelfde nav te verwijzen. Dezelfde koppeling opent een aside of dialog. Interne toestanden beheert de module zelf.</p><pre><code>&lt;button type="button" aria-controls="bericht"&gt;Open bericht&lt;/button&gt;

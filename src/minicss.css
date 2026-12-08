@@ -2,6 +2,7 @@ __THEMES__
 
 :where(:root, [data-theme]) {
   --mini-radius: .6rem;
+  --mini-checkbox-radius: .2rem;
   --mini-space: 1rem;
   --mini-font-size: 100%;
   --mini-text-small: .875rem;
@@ -180,6 +181,10 @@ __THEMES__
 :where(.group, form:has(> input[type=search])) > :where(button, [type=submit], [type=button], [type=reset], a[role=button]) { flex: 0 0 auto; white-space: nowrap; }
 :where(.group, form:has(> input[type=search])) > :where(:first-child) { border-start-start-radius: var(--mini-radius); border-end-start-radius: var(--mini-radius); }
 :where(.group, form:has(> input[type=search])) > :where(:last-child) { border-start-end-radius: var(--mini-radius); border-end-end-radius: var(--mini-radius); }
+/* Vaste vormen voor keuzecontrols: --mini-radius en .group-afronding veranderen ze niet. Staat na de .group-regels. */
+:where(input[type=checkbox]:not([role=switch])) { border-radius: var(--mini-checkbox-radius); }
+:where(input[type=radio]) { border-radius: 50%; }
+:where(input[type=checkbox][role=switch]) { border-radius: 1.25em; }
 
 /* A direct header is the only automatic card trigger. */
 :where(article) { margin: 0 0 var(--mini-space); padding: 0; background: none; border: 0; box-shadow: none; }

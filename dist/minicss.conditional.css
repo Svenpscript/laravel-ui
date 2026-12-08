@@ -1,4 +1,4 @@
-/*! minicss v0.1.0 | Derived from Pico CSS v2.1.1 | MIT | See LICENSE and LICENSE.pico */
+/*! minicss v0.1.1 | Derived from Pico CSS v2.1.1 | MIT | See LICENSE and LICENSE.pico */
 @layer pico, minicss;
 @layer pico {/*!
  * Pico CSS ✨ v2.1.1 (https://picocss.com)
@@ -2585,6 +2585,7 @@ textarea:where(.minicss, .minicss *),
 
 :where(:where(.minicss), [data-theme]):where(.minicss, .minicss *) {
   --mini-radius: .6rem;
+  --mini-checkbox-radius: .2rem;
   --mini-space: 1rem;
   --mini-font-size: 100%;
   --mini-text-small: .875rem;
@@ -2763,6 +2764,10 @@ textarea:where(.minicss, .minicss *),
 :where(.group, form:has(> input[type=search])) > :where(button, [type=submit], [type=button], [type=reset], a[role=button]):where(.minicss, .minicss *) { flex: 0 0 auto; white-space: nowrap; }
 :where(.group, form:has(> input[type=search])) > :where(:first-child):where(.minicss, .minicss *) { border-start-start-radius: var(--mini-radius); border-end-start-radius: var(--mini-radius); }
 :where(.group, form:has(> input[type=search])) > :where(:last-child):where(.minicss, .minicss *) { border-start-end-radius: var(--mini-radius); border-end-end-radius: var(--mini-radius); }
+/* Vaste vormen voor keuzecontrols: --mini-radius en .group-afronding veranderen ze niet. Staat na de .group-regels. */
+:where(input[type=checkbox]:not([role=switch])):where(.minicss, .minicss *) { border-radius: var(--mini-checkbox-radius); }
+:where(input[type=radio]):where(.minicss, .minicss *) { border-radius: 50%; }
+:where(input[type=checkbox][role=switch]):where(.minicss, .minicss *) { border-radius: 1.25em; }
 
 /* A direct header is the only automatic card trigger. */
 :where(article):where(.minicss, .minicss *) { margin: 0 0 var(--mini-space); padding: 0; background: none; border: 0; box-shadow: none; }

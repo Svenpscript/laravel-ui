@@ -3,6 +3,7 @@ import postcss from 'postcss';
 import selectorParser from 'postcss-selector-parser';
 import { transform, build } from 'esbuild';
 import config from '../build.config.mjs';
+const { version } = JSON.parse(await readFile('package.json', 'utf8'));
 import { generateTheme, exportTheme } from '../src/js/colors.js';
 await mkdir('dist', { recursive: true });
 const pico = postcss.parse(await readFile('node_modules/@picocss/pico/css/pico.css', 'utf8'));
@@ -44,7 +45,7 @@ for (const variant of ['minicss', 'minicss.conditional']) {
   const root = base.clone();
   if (variant.includes('conditional')) scope(root);
   root.walkAtRules(rule => { if (rule.nodes && !rule.nodes.length) rule.remove(); });
-  const banner = '/*! minicss v0.1.0 | Derived from Pico CSS v2.1.1 | MIT | See LICENSE and LICENSE.pico */\n';
+  const banner = `/*! minicss v${version} | Derived from Pico CSS v2.1.1 | MIT | See LICENSE and LICENSE.pico */\n`;
   const css = banner + root.toString();
   await writeFile(`dist/${variant}.css`, css);
   await writeFile(`dist/${variant}.min.css`, banner + (await transform(css, { loader: 'css', minify: true, legalComments: 'none', target: ['chrome120', 'firefox128', 'safari17.4'] })).code);

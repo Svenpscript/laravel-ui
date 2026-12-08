@@ -1,6 +1,6 @@
 # minicss
 
-Een compact CSS-framework op basis van **Pico CSS 2.1.1**. Gewone CSS, semantische HTML, afzonderlijk instelbare maten en kleine optionele JavaScriptmodules. Dit is versie 0.1.0; er is geen npm-publicatie of CDN nodig.
+Een compact CSS-framework op basis van **Pico CSS 2.1.1**. Gewone CSS, semantische HTML, afzonderlijk instelbare maten en kleine optionele JavaScriptmodules. Dit is versie 0.1.1; er is geen npm-publicatie of CDN nodig.
 
 ## Starten
 
@@ -66,7 +66,7 @@ Een vaste stand gebruikt `<html data-theme="light">` of `<html data-theme="dark"
 
 Exporteer een eigen palet met de editor naar bijvoorbeeld `assets/theme.css`. De export bevat licht en donker; laad deze na de framework-CSS. Voor verschillende kleurversies kun je meerdere exports bewaren en de gewenste stylesheet kiezen per project of pagina. Je hoeft de editor niet mee te publiceren.
 
-De frameworkversie is 0.1.0 (Pico-basis 2.1.1). Een eigen thema heeft geen automatisch versienummer. Voor cachevernieuwing kun je bijvoorbeeld `minicss.min.css?v=0.1.0`, `theme-init.js?v=0.1.0` en `theme.css?v=2026-11-08-1` gebruiken. Neem de frameworkversie ook mee in de import van `minicss.js` en vernieuw de URL van je eigen app.js wanneer die verandert. Werk bij een release CSS en JavaScript samen bij; controleer of je thema opnieuw moet worden gegenereerd. Een assetbundler met inhoudshashes kan deze cachevernieuwing verzorgen.
+De frameworkversie is 0.1.1 (Pico-basis 2.1.1). Een eigen thema heeft geen automatisch versienummer. Voor cachevernieuwing kun je bijvoorbeeld `minicss.min.css?v=0.1.1`, `theme-init.js?v=0.1.1` en `theme.css?v=2026-11-08-1` gebruiken. Neem de frameworkversie ook mee in de import van `minicss.js` en vernieuw de URL van je eigen app.js wanneer die verandert. Werk bij een release CSS en JavaScript samen bij; controleer of je thema opnieuw moet worden gegenereerd. Een assetbundler met inhoudshashes kan deze cachevernieuwing verzorgen.
 
 De [installatiehandleiding](docs.html#installatie) bevat de complete bestandsindeling, kopieerbare voorbeelden en uitleg over kleurversies, licht/donker en versie-URL's.
 
@@ -127,7 +127,8 @@ Stel waarden in op `:root` of op een gerichte container. De rootlettergrootte is
 | `--mini-heading-1` | `clamp(2rem, 3vw, 2.25rem)` | H1 |
 | `--mini-heading-2` | `1.75rem` | H2 |
 | `--mini-space` | `1rem` | Algemene afstand; koppelt ook Pico spacing |
-| `--mini-radius` | `.6rem` | Algemene afronding; radio’s en spinners blijven rond |
+| `--mini-radius` | `.6rem` | Algemene afronding van velden, knoppen en kaarten; verandert de vorm van checkboxes, radio’s en schakelaars niet |
+| `--mini-checkbox-radius` | `.2rem` | Kleine afronding van checkboxes, zodat ze vierkant en herkenbaar blijven. Radio’s zijn altijd rond, schakelaars altijd pilvormig |
 | `--mini-content-width` | `76rem` | Max. containerbreedte |
 | `--mini-gutter` | `clamp(1rem, 3vw, 2rem)` | Zijruimte |
 | `--mini-control-height` | `2.75rem` | Minimumhoogte bediening |

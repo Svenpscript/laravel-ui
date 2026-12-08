@@ -43,7 +43,7 @@
           project.</p>
         <div class="actions"><a href="dist/minicss.min.css" download class="button">Download CSS</a><a
             href="docs.html">Aan de slag <span aria-hidden="true">→</span></a></div>
-        <p class="version">minicss 0.1.0 · gebaseerd op Pico CSS 2.1.1 · MIT</p>
+        <p class="version">minicss 0.1.1 · gebaseerd op Pico CSS 2.1.1 · MIT</p>
         <button type="button" class="outline" aria-controls="paginamenu" aria-expanded="false" hidden>Op deze
           pagina &amp; thema</button>
       </section>
@@ -171,6 +171,17 @@
               vul een volledig adres in, met huisnummer.</small></div>
           <div><label for="bericht">Toelichting<textarea id="bericht" name="message" rows="3"
                 placeholder="Wat wil je delen?"></textarea></label></div>
+          <fieldset id="keuzes">
+            <legend>Keuzes</legend>
+            <label><input type="checkbox" name="updates" checked> Updates ontvangen</label>
+            <label><input type="checkbox" name="voorwaarden" aria-invalid="true"> Voorwaarden aanvaard</label>
+            <label><input type="checkbox" name="archief" disabled> Archief (uitgeschakeld)</label>
+            <label><input type="radio" name="frequentie" value="dagelijks"> Dagelijks</label>
+            <label><input type="radio" name="frequentie" value="wekelijks" checked> Wekelijks</label>
+            <label><input type="radio" name="frequentie" value="nooit" disabled> Nooit (uitgeschakeld)</label>
+            <label><input type="checkbox" role="switch" name="meldingen" checked> Meldingen</label>
+            <label><input type="checkbox" role="switch" name="stil" disabled> Stille modus (uitgeschakeld)</label>
+          </fieldset>
           <div><button type="submit">Gegevens opslaan</button><button type="reset"
               class="outline">Wissen</button><small role="status">Demo: er worden geen gegevens
               bewaard.</small></div>

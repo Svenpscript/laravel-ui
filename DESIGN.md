@@ -7,7 +7,8 @@ De demo is een leesbare componenthandleiding; de thema-editor is een bedieningst
 - Body 100%; kleine tekst `.875rem`; H1 `clamp(2rem, 3vw, 2.25rem)`; H2 `1.75rem`. Alle schalen zijn afzonderlijk instelbaar.
 - Inhoud maximaal `76rem`; intrinsieke grids minimaal `16rem`; gridafstand `1.5rem`. De hoofdaside gebruikt `17rem`, met `3rem` afstand.
 - Eén `.grid` voor formulieren en andere wrappers; kolombreedte via `--mini-grid-min`. De gewone stylesheet gebruikt semantische HTML als basis; kleine klassen blijven beschikbaar voor expliciete uitzonderingen. Dubbele data-opmaakhaken vervallen. Een directe aside vóór de hoofdinhoudwrapper staat links, erna rechts; op smalle schermen blijft de documentvolgorde behouden.
-- Eén afrondingstoken: `--mini-radius: .6rem`. Alleen bewust ronde elementen en controls met native ronde betekenis blijven rond.
+- Eén algemeen afrondingstoken: `--mini-radius: .6rem`. Alleen bewust ronde elementen en controls met native ronde betekenis blijven rond.
+- Keuzecontrols hebben een vaste vorm, los van `--mini-radius`: checkboxes `--mini-checkbox-radius: .2rem`, radio’s 50%, schakelaars een pil (1.25em).
 - Cards ontstaan uitsluitend door een directe header. Een enkele rand en onderverdeelde header/footer; geen decoratieve schaduw. Modals en tijdelijke meldingen gebruiken schaduw om hun zwevende positie te verduidelijken.
 - Alle interactieve controls hebben zichtbare focus en een minimumhoogte van `2.75rem`. Primaire, secundaire, outline- en randloze knoppen delen de geometrie.
 - Kleur en uiterlijk van knoppen zijn combineerbaar: `secondary outline` en `tertiary outline` volgen hun accent. Links gebruiken `button` gevolgd door de modifiers, ook in navigatie. Outlinekleuren worden automatisch op leesbaarheid gecorrigeerd.
