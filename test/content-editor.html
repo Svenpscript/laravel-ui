@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="nl" data-theme="light">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ProseMirror content editor</title>
+    <meta name="csrf-token" content="prototype-only">
+    <link rel="stylesheet" href="../../minicss/dist/minicss.min.css">
+    <link rel="stylesheet" href="../css/md-svenps-ui.css">
+    <style>
+        html,
+        body {
+            min-height: 100%;
+        }
+
+        body {
+            margin: 0;
+        }
+
+        main.container {
+            min-height: 100vh;
+            padding-block: 2rem;
+        }
+
+        article {
+            min-height: 42rem;
+        }
+
+        .editor-frame {
+            height: 32rem;
+            border: 1px solid var(--mini-border);
+            border-radius: var(--mini-radius);
+            padding: .75rem;
+        }
+
+        .test-value {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+        }
+
+        .test-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <article>
+            <header>
+                <h1>Content editor</h1>
+                <p>WYSIWYG editing with ProseMirror and minicss.</p>
+            </header>
+
+            <div class="test-actions">
+                <button id="theme-toggle" class="secondary outline" type="button">Toggle theme</button>
+            </div>
+
+            <div class="content-editor editor-frame" data-content-editor='{
+                    "settings": {
+                        "heading_levels": [1, 2, 3],
+                        "bold": true,
+                        "italic": true,
+                        "bullet_list": true,
+                        "ordered_list": true,
+                        "link": true,
+                        "allow_images": true,
+                        "allow_tables": true
+                    },
+                    "autosave": false,
+                    "uploadUrl": "/test-upload",
+                    "saveUrl": "/test-save",
+                    "internalLinks": [{ "title": "Kostprijs", "url": "/zomerkamp/kostprijs" }],
+                    "name": "content"
+                }'>
+                <label class="test-value" for="editor-value">Markdown value</label>
+                <input id="editor-value" data-editor-input type="hidden"
+                    value="# Try the toolbar&#10;&#10;Select text and test **bold**, *italic*, lists, links, and headings.&#10;&#10;- The editor fills its article container.&#10;- Long content scrolls inside the editor.&#10;&#10;## Semantic styling&#10;&#10;minicss supplies the page and control styling.">
+                <div data-editor-mount></div>
+                <small data-editor-status role="status">Editor laden...</small>
+            </div>
+        </article>
+    </main>
+
+    <script>
+        const originalFetch = window.fetch.bind(window);
+        window.fetch = async (url, init) => {
+            if (String(url).endsWith('/test-save')) {
+                return new Response(JSON.stringify({ ok: true }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+            }
+            if (String(url).endsWith('/test-upload')) {
+                return new Response(JSON.stringify({ url: './sample-image.svg', altText: init.body.get('image').name }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+            }
+            return originalFetch(url, init);
+        };
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+            const root = document.documentElement;
+            root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        });
+    </script>
+    <script src="../js/md-svenps-ui.bundle.js"></script>
+</body>
+
+</html>
