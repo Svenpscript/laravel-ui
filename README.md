@@ -266,7 +266,9 @@ De directe paginaheader en paginafooter lopen over de volle breedte en gebruiken
 
 Een label of eenvoudige div per veld is genoeg. Labels, hulpteksten en foutteksten blijven expliciet gekoppeld. `aria-invalid` is een status voor ondersteunende technologie en vervangt geen applicatievalidatie. Geef fouten ook een tekstuele aanduiding. De demo bevat bewust een foutvoorbeeld dat niet als werkelijk gevalideerd veld wordt verzonden.
 
-De native select krijgt binnen `@supports (appearance: base-select)` een aangepaste picker. Zonder ondersteuning blijft Pico's klassieke native select bruikbaar. Gebruik `.classic` om deze fallback ook in ondersteunende browsers te tonen. Multi-select en size-listboxes blijven klassiek. Er is geen JavaScript-selectvervanger en geen afhankelijkheid van navigatiedropdowns.
+Een formulier zonder zichtbaar veld, zoals een verwijder- of afmeldknop met alleen verborgen velden, staat als knop in de tekstregel. Een label of een bewerkbaar vlak (`contenteditable`) telt als veld: een formulier met een editor en een verborgen veld blijft een gewoon formulier.
+
+De native select krijgt binnen `@supports (appearance: base-select)` een aangepaste picker. Zonder ondersteuning blijft Pico's klassieke native select bruikbaar. Gebruik `.classic` om deze fallback ook in ondersteunende browsers te tonen. Multi-select en size-listboxes blijven klassiek. In een `.group` mag een select smaller worden dan zijn tekst: de gekozen optie blijft op één regel, wordt afgeknipt zoals bij een klassieke select, en het pijltje blijft zichtbaar. Er is geen JavaScript-selectvervanger en geen afhankelijkheid van navigatiedropdowns.
 
 ## Optioneel JavaScript
 
@@ -326,7 +328,7 @@ form.addEventListener('submit', async event => {
 </dialog>
 ```
 
-Geef iedere dialog een naam via `aria-labelledby` of `aria-label`; kies autofocus passend bij de taak. Native focusbegrenzing en Escape blijven intact. Alleen de sluit-/annuleerknop of de applicatie sluit de modal; buiten klikken sluit niet. Gebruik geen `method="dialog"` voor formulieren die eerst applicatieverwerking vereisen. Lange inhoud scrollt in de modal; documentscroll wordt tijdelijk geblokkeerd. Geen gestapelde modals. Voor blijvende resultaatmodals gebruik je dezelfde structuur met een statusklasse (`success`, `info`, `warning` of `error`) en een titel die de status ook in woorden benoemt.
+Geef iedere dialog een naam via `aria-labelledby` of `aria-label`; kies autofocus passend bij de taak. Native focusbegrenzing en Escape blijven intact. Alleen de sluit-/annuleerknop of de applicatie sluit de modal; buiten klikken sluit niet. Gebruik geen `method="dialog"` voor formulieren die eerst applicatieverwerking vereisen. Een sluitknop in de kop blijft op één regel naast een lange titel. Lange inhoud scrollt in de modal; documentscroll wordt tijdelijk geblokkeerd. Geen gestapelde modals. Voor blijvende resultaatmodals gebruik je dezelfde structuur met een statusklasse (`success`, `info`, `warning` of `error`) en een titel die de status ook in woorden benoemt.
 
 ### Meldingen
 

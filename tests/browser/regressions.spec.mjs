@@ -106,3 +106,62 @@ test('closing notices preserves scroll position and returns focus to the actual 
   await expect(page.locator('[data-notice-close]')).toBeFocused();
   expect(await page.evaluate(() => scrollY)).toBeCloseTo(scrollBefore, 0);
 });
+
+test('the close button in a dialog header keeps its width and stays on one line beside a long title', async ({ page }) => {
+  await page.goto('/');
+  await page.setViewportSize({ width: 390, height: 900 });
+  const sizes = await page.evaluate(() => {
+    const measure = title => {
+      const dialog = document.createElement('dialog');
+      dialog.innerHTML = `<header><h2>${title}</h2><form method="dialog"><button class="borderless">Sluiten</button></form></header><p>Inhoud</p>`;
+      document.querySelector('#typografie').append(dialog);
+      dialog.setAttribute('open', '');
+      const button = dialog.querySelector('button'), range = document.createRange(); range.selectNodeContents(button);
+      const result = { width: button.getBoundingClientRect().width, lines: new Set([...range.getClientRects()].map(rect => rect.top)).size };
+      dialog.remove(); return result;
+    };
+    return { short: measure('Kort'), long: measure('Een bijzonder lange titel voor een bedrijf met een naam die over meerdere regels loopt') };
+  });
+  expect(sizes.long.lines).toBe(1);
+  expect(sizes.long.width).toBeCloseTo(sizes.short.width, 0);
+});
+
+test('a select in a narrow group keeps one line, also with long option text', async ({ page }) => {
+  await page.goto('/');
+  const geometry = await page.evaluate(() => {
+    const measure = text => {
+      const group = document.createElement('div');
+      group.className = 'group'; group.style.width = '220px';
+      group.innerHTML = `<select aria-label="Bedrijf"><option>${text}</option></select><button type="button">Filter</button>`;
+      document.querySelector('#typografie').append(group);
+      const select = group.firstChild, box = select.getBoundingClientRect();
+      // Een select negeert overflow; de tekst blijft binnen het vak door paint containment (alleen bij base-select).
+      const clips = !CSS.supports('appearance', 'base-select') || getComputedStyle(select).contain.includes('paint');
+      const result = { height: box.height, right: box.right, groupRight: group.getBoundingClientRect().right, clips };
+      group.remove(); return result;
+    };
+    return { short: measure('Kort'), long: measure('Een heel lange optietekst die niet in de beschikbare ruimte past') };
+  });
+  expect(geometry.long.height).toBeCloseTo(geometry.short.height, 0);
+  expect(geometry.long.right).toBeLessThanOrEqual(geometry.long.groupRight);
+  expect(geometry.long.clips).toBe(true);
+});
+
+test('a form with a label or an editable region is a regular form, not a button form', async ({ page }) => {
+  await page.goto('/');
+  const display = await page.evaluate(() => {
+    const variants = {
+      buttons: '<input type="hidden" name="_token" value="x"><button>Verwijderen</button>',
+      label: '<input type="hidden" name="tekst"><div><label id="l">Tekst</label><div data-mount></div></div><button>Opslaan</button>',
+      editable: '<input type="hidden" name="tekst"><div><div contenteditable="true" aria-label="Tekst"></div></div><button>Opslaan</button>',
+      notEditable: '<input type="hidden" name="tekst"><div contenteditable="false">Vaste tekst</div><button>Opslaan</button>',
+    };
+    return Object.fromEntries(Object.entries(variants).map(([name, html]) => {
+      const form = document.createElement('form'); form.innerHTML = html;
+      document.querySelector('#knoppen').append(form);
+      const value = getComputedStyle(form).display; form.remove();
+      return [name, value];
+    }));
+  });
+  expect(display).toEqual({ buttons: 'inline-flex', label: 'block', editable: 'block', notEditable: 'inline-flex' });
+});

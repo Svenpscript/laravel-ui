@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.2 — 2026-12-27
+
+### Opgelost
+- De sluitknop in een dialoogkop werd smaller naast een lange titel en brak dan over meerdere regels. Knoppen in `dialog > header` krimpen niet meer en blijven op één regel.
+- Een select in een `.group` (of in een zoekformulier) liep in browsers met `appearance: base-select` over meerdere regels als de tekst niet paste. De gekozen optie blijft nu op één regel en wordt afgeknipt; het pijltje blijft rechts zichtbaar. Een select negeert `overflow`, daarom gebruikt minicss `contain: paint`.
+- Een formulier met alleen een editor en een verborgen veld werd opgemaakt als knopformulier (`inline-flex`). Een `label` of een bewerkbaar vlak (`[contenteditable]`, behalve `false`) telt nu als veld.
+
+### Tests
+- De printtest controleert elke `nav` apart; sinds de footernavigatie in de demo was de zoekopdracht dubbelzinnig.
+
 ## 0.1.1 — 2026-12-08
 
 ### Opgelost

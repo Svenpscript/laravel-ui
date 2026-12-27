@@ -1,4 +1,4 @@
-/*! minicss v0.1.1 | Derived from Pico CSS v2.1.1 | MIT | See LICENSE and LICENSE.pico */
+/*! minicss v0.1.2 | Derived from Pico CSS v2.1.1 | MIT | See LICENSE and LICENSE.pico */
 @layer pico, minicss;
 @layer pico {/*!
  * Pico CSS ✨ v2.1.1 (https://picocss.com)
@@ -2825,7 +2825,8 @@ textarea,
 :where(nav li) { padding: 0; }
 :where(nav a:not(.button, [role=button]), nav form button:not(.secondary, .tertiary, .outline, .borderless), nav form input[type=submit]:not(.secondary, .tertiary, .outline, .borderless)) { display: inline-flex; align-items: center; min-height: var(--mini-control-height); margin: 0; padding: .625rem .75rem; border: 1px solid transparent; border-radius: var(--mini-radius); background: transparent; color: var(--mini-link); line-height: 1.5; text-decoration: none; font: inherit; box-shadow: none; }
 :where(nav a:not(.button, [role=button]), nav form button:not(.secondary, .tertiary, .outline, .borderless), nav form input[type=submit]:not(.secondary, .tertiary, .outline, .borderless)):where(:hover, :active, :focus-visible) { background: var(--mini-surface-alt); border-color: transparent; color: var(--mini-link-hover); }
-:where(nav form, form:not(:has(input:not([type=hidden], [type=submit], [type=button], [type=reset]), select, textarea, fieldset))) { display: inline-flex; align-items: center; width: auto; margin: 0; padding: 0; }
+/* Een formulier zonder zichtbaar veld is een knopformulier. Een label of een bewerkbaar vlak (bv. een editor met een verborgen veld) telt als veld. */
+:where(nav form, form:not(:has(input:not([type=hidden], [type=submit], [type=button], [type=reset]), select, textarea, fieldset, label, [contenteditable]:not([contenteditable=false])))) { display: inline-flex; align-items: center; width: auto; margin: 0; padding: 0; }
 :where(nav [aria-current=page]) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .4em; }
 /* Page header and footer share accent fills; line modifiers only change the divider. */
 :where(body > :is(header, footer).primary) {
@@ -2875,6 +2876,10 @@ textarea,
 @supports (appearance: base-select) {
   :where(select:not([multiple], [size], .classic)), :where(select:not([multiple], [size], .classic))::picker(select) { appearance: base-select; }
   :where(select:not([multiple], [size], .classic)) { background-image: none; }
+  /* In een groep mag de select smaller worden dan zijn tekst. De gekozen optie blijft dan op één regel en wordt afgeknipt,
+     zoals bij een klassieke select; het pijltje blijft zichtbaar. overflow werkt niet op een select, contain: paint wel. */
+  :where(.group, form:has(> input[type=search])) > :where(select:not([multiple], [size], .classic)) { white-space: nowrap; contain: paint; }
+  :where(.group, form:has(> input[type=search])) > :where(select:not([multiple], [size], .classic))::picker-icon { position: absolute; inset-block: 0; inset-inline-end: 0; display: block; align-content: center; padding-inline: .5rem calc(var(--pico-form-element-spacing-horizontal) + .25rem); background-color: inherit; }
   :where(select)::picker(select) { color: var(--mini-text); background: var(--mini-surface); border: 1px solid var(--mini-border); border-radius: var(--mini-radius); padding: .375rem; }
   :where(select option) { padding: .625rem; border-radius: var(--mini-radius); }
   :where(select option:checked, select option:hover) { color: var(--mini-primary-text); background: var(--mini-primary); }
@@ -2887,6 +2892,8 @@ textarea,
 :where(form[method=dialog]) { display: contents; }
 :where(dialog > header) { display: flex; justify-content: space-between; gap: 1rem; align-items: start; margin-bottom: 1.5rem; }
 :where(dialog > header h2) { margin: .375rem 0 0; }
+/* Een sluitknop in de kop wordt niet smaller bij een lange titel. Het dialoogformulier rond de knop telt niet mee (display: contents). */
+:where(dialog > header :is(button, [role=button], .button)) { flex-shrink: 0; white-space: nowrap; }
 :where(dialog > footer) { display: flex; gap: .75rem; justify-content: flex-end; flex-wrap: wrap; margin-top: 1.5rem; }
 :where([data-scroll-lock]) { overflow: hidden; }
 :where([data-notifications]) { position: fixed; z-index: 60; inset-block-start: calc(var(--mini-nav-offset, var(--mini-nav-height)) + 1rem); inset-inline-start: 1rem; width: min(25rem, calc(100% - 2rem)); pointer-events: none; }

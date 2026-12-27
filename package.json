@@ -1,6 +1,6 @@
 {
   "name": "minicss",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "type": "module",
   "description": "Een compact CSS-framework, gebaseerd op Pico CSS 2.1.1",

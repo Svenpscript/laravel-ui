@@ -135,7 +135,7 @@ test('select fallback, reduced motion and print styles', async ({ page, browserN
     await expect(page.locator('#naam')).toHaveCSS('border-top-style', 'solid');
     await page.emulateMedia({ forcedColors: 'none' });
   }
-  await page.emulateMedia({ media: 'print' }); await expect(page.locator('nav')).toBeHidden(); await expect(page.locator('#paginamenu')).toBeVisible();
+  await page.emulateMedia({ media: 'print' }); for (const nav of await page.locator('nav').all()) await expect(nav).toBeHidden(); await expect(page.locator('#paginamenu')).toBeVisible();
 });
 test('editor generates two themes, rechecks manual overrides, supports keyboard and exports CSS', async ({ page }) => {
   const errors = []; page.on('pageerror', e => errors.push(e.message));
