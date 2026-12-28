@@ -1,4 +1,4 @@
-/*! minicss v0.1.2 | Derived from Pico CSS v2.1.1 | MIT | See LICENSE and LICENSE.pico */
+/*! minicss v0.1.3 | Derived from Pico CSS v2.1.1 | MIT | See LICENSE and LICENSE.pico */
 @layer pico, minicss;
 @layer pico {/*!
  * Pico CSS ✨ v2.1.1 (https://picocss.com)
@@ -2881,21 +2881,22 @@ textarea:where(.minicss, .minicss *),
 :where(dialog > footer):where(.minicss, .minicss *) { display: flex; gap: .75rem; justify-content: flex-end; flex-wrap: wrap; margin-top: 1.5rem; }
 :where([data-scroll-lock]):where(.minicss, .minicss *) { overflow: hidden; }
 :where([data-notifications]):where(.minicss, .minicss *) { position: fixed; z-index: 60; inset-block-start: calc(var(--mini-nav-offset, var(--mini-nav-height)) + 1rem); inset-inline-start: 1rem; width: min(25rem, calc(100% - 2rem)); pointer-events: none; }
-:where([data-notice]):where(.minicss, .minicss *) { display: flex; gap: .75rem; align-items: start; margin: 0 0 .75rem; padding: 1rem; border: 1px solid var(--mini-border); border-radius: var(--mini-radius); background: var(--mini-surface); color: var(--mini-text); box-shadow: 0 .5rem 1.5rem #0002; pointer-events: auto; }
-:where([data-notice] p):where(.minicss, .minicss *) { margin: .25rem 0 0; }
+/* Een article met een meldingsrol is een melding, ook als de server het rendert: het krijgt een eigen, dekkend vlak. */
+:where([data-notice], article:is([role=status], [role=alert])):where(.minicss, .minicss *) { display: flex; gap: .75rem; align-items: start; margin: 0 0 .75rem; padding: 1rem; border: 1px solid var(--mini-border); border-radius: var(--mini-radius); background: var(--mini-surface); color: var(--mini-text); box-shadow: 0 .5rem 1.5rem #0002; pointer-events: auto; }
+:where(:is([data-notice], article:is([role=status], [role=alert])) p):where(.minicss, .minicss *) { margin: .25rem 0 0; }
 :where([data-notice] [data-notice-close]):where(.minicss, .minicss *) { margin-left: auto; flex-shrink: 0; }
 :where(.success):where(.minicss, .minicss *) { --mini-result: var(--mini-success); }
 :where(.info):where(.minicss, .minicss *) { --mini-result: var(--mini-info); }
 :where(.warning):where(.minicss, .minicss *) { --mini-result: var(--mini-warning); }
 :where(.error):where(.minicss, .minicss *) { --mini-result: var(--mini-error); }
-:where([data-notice]:is(.success, .warning, .error, .info) strong, dialog:is(.success, .warning, .error, .info) h2):where(.minicss, .minicss *) { color: var(--mini-result); }
+:where(:is([data-notice], article:is([role=status], [role=alert])):is(.success, .warning, .error, .info) strong, dialog:is(.success, .warning, .error, .info) h2):where(.minicss, .minicss *) { color: var(--mini-result); }
 :where(.sr-only, [data-live-region]):where(.minicss, .minicss *) { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 :where([hidden]):where(.minicss, .minicss *) { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
   *:where(.minicss, .minicss *), *:where(.minicss, .minicss *)::before, *:where(.minicss, .minicss *)::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
 @media (forced-colors: active) {
-  :where(button, a[role=button], input, select, textarea, article:has(> header), [data-notice], dialog):where(.minicss, .minicss *) { border: 1px solid ButtonText; }
+  :where(button, a[role=button], input, select, textarea, article:has(> header), [data-notice], article:is([role=status], [role=alert]), dialog):where(.minicss, .minicss *) { border: 1px solid ButtonText; }
   :where(*:focus-visible):where(.minicss, .minicss *) { outline-color: Highlight; }
   :where(input[type=checkbox]:is(:checked, :indeterminate):not([role=switch])):where(.minicss, .minicss *)::after { background-color: HighlightText; forced-color-adjust: none; }
 }

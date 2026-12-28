@@ -1,6 +1,6 @@
 # minicss
 
-Een compact CSS-framework op basis van **Pico CSS 2.1.1**. Gewone CSS, semantische HTML, afzonderlijk instelbare maten en kleine optionele JavaScriptmodules. Dit is versie 0.1.1; er is geen npm-publicatie of CDN nodig.
+Een compact CSS-framework op basis van **Pico CSS 2.1.1**. Gewone CSS, semantische HTML, afzonderlijk instelbare maten en kleine optionele JavaScriptmodules. Dit is versie 0.1.3; er is geen npm-publicatie of CDN nodig.
 
 ## Starten
 
@@ -66,7 +66,7 @@ Een vaste stand gebruikt `<html data-theme="light">` of `<html data-theme="dark"
 
 Exporteer een eigen palet met de editor naar bijvoorbeeld `assets/theme.css`. De export bevat licht en donker; laad deze na de framework-CSS. Voor verschillende kleurversies kun je meerdere exports bewaren en de gewenste stylesheet kiezen per project of pagina. Je hoeft de editor niet mee te publiceren.
 
-De frameworkversie is 0.1.1 (Pico-basis 2.1.1). Een eigen thema heeft geen automatisch versienummer. Voor cachevernieuwing kun je bijvoorbeeld `minicss.min.css?v=0.1.1`, `theme-init.js?v=0.1.1` en `theme.css?v=2026-11-08-1` gebruiken. Neem de frameworkversie ook mee in de import van `minicss.js` en vernieuw de URL van je eigen app.js wanneer die verandert. Werk bij een release CSS en JavaScript samen bij; controleer of je thema opnieuw moet worden gegenereerd. Een assetbundler met inhoudshashes kan deze cachevernieuwing verzorgen.
+De frameworkversie is 0.1.3 (Pico-basis 2.1.1). Een eigen thema heeft geen automatisch versienummer. Voor cachevernieuwing kun je bijvoorbeeld `minicss.min.css?v=0.1.3`, `theme-init.js?v=0.1.3` en `theme.css?v=2026-11-08-1` gebruiken. Neem de frameworkversie ook mee in de import van `minicss.js` en vernieuw de URL van je eigen app.js wanneer die verandert. Werk bij een release CSS en JavaScript samen bij; controleer of je thema opnieuw moet worden gegenereerd. Een assetbundler met inhoudshashes kan deze cachevernieuwing verzorgen.
 
 De [installatiehandleiding](docs.html#installatie) bevat de complete bestandsindeling, kopieerbare voorbeelden en uitleg over kleurversies, licht/donker en versie-URL's.
 
@@ -337,6 +337,15 @@ import { createNotifier } from '/assets/minicss/minicss.js';
 const { notify } = createNotifier();
 notify('Je wijziging is opgeslagen.', { variant: 'success', duration: 5000 });
 ```
+
+Een melding die de server rendert, is een article met een meldingsrol. Ze krijgt dezelfde vormgeving; de plaats op de pagina en het sluiten bepaalt je project:
+
+```html
+<article role="status" class="success"><div><strong>Gelukt</strong><p>Bewaard.</p></div></article>
+<article role="alert" class="error"><div><strong>Fout</strong><p>Niet bewaard.</p></div></article>
+```
+
+Voor meldingen uit de module geldt:
 
 Meldingen staan linksboven onder de sticky nav, nemen geen focus over en verschuiven geen paginainhoud. Iedere timer is onafhankelijk en pauzeert bij hover en focus, ook wanneer die tegelijk optreden. Verwijderen laat lagere meldingen omhoog schuiven; reduced-motion schakelt deze animatie uit. Een aparte beleefde live region kondigt nieuwe meldingen eenmaal aan. De zichtbare melding is geen tweede live region. Gebruik tijdelijke meldingen nooit voor noodzakelijke acties of als enige vindplaats van cruciale feedback. Vereiste keuzes of bevestigingen horen in een blijvende native dialog. Als de verwijderde melding focus had, gaat die naar een resterende sluitknop of terug naar het element dat focus had bij het openen. Dit gebeurt met behoud van de scrollpositie.
 

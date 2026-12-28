@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3 — 2026-12-28
+
+### Opgelost
+- Een melding die de server als `<article role="status">` of `<article role="alert">` rendert, was doorzichtig en dus onleesbaar boven andere inhoud. Zo'n article krijgt nu dezelfde vormgeving als de meldingen van de module: achtergrond, rand, schaduw en, met `.success`, `.info`, `.warning` of `.error`, een gekleurde titel. Een gewoon article zonder header blijft neutraal.
+
 ## 0.1.2 — 2026-12-27
 
 ### Opgelost

@@ -47,6 +47,7 @@ Deze afspraken vervangen tegenstrijdige details hieronder:
 ## Articles en cards
 
 - Een article zonder directe header krijgt geen bijkomende card-opmaak: geen achtergrond, rand, schaduw of extra padding.
+- Uitzondering: een article met `role="status"` of `role="alert"` is een melding en krijgt de meldingsopmaak met een dekkende achtergrond.
 - Alleen een directe header activeert automatisch card-opmaak, bijvoorbeeld via `article:has(> header)`.
 - Een directe footer alleen activeert geen card-opmaak.
 - Binnen een card krijgt een eventuele directe footer bijpassende opmaak.

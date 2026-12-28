@@ -165,3 +165,20 @@ test('a form with a label or an editable region is a regular form, not a button 
   });
   expect(display).toEqual({ buttons: 'inline-flex', label: 'block', editable: 'block', notEditable: 'inline-flex' });
 });
+
+test('server-rendered notice articles are opaque while plain articles stay neutral', async ({ page }) => {
+  for (const name of ['minicss.min.css', 'minicss.conditional.min.css']) for (const theme of ['light', 'dark']) {
+    await page.goto('/');
+    await page.setContent(`<link rel="stylesheet" href="/dist/${name}"><div class="minicss" data-theme="${theme}"><article id="plain"><p>Tekst</p></article><div id="module" data-notice class="success"><div><strong>Module</strong><p>Tekst</p></div></div><article id="status" role="status" class="success"><div><strong>Gelukt</strong><p>Bewaard</p></div></article><article id="alert" role="alert"><div><strong>Fout</strong><p>Niet bewaard</p></div></article></div>`);
+    const style = id => page.locator(id).evaluate(el => { const s = getComputedStyle(el); return [s.backgroundColor, s.borderTopWidth, s.borderTopColor, s.boxShadow, s.padding, s.display, s.color]; });
+    await expect(page.locator('#module')).toHaveCSS('border-top-width', '1px');
+    const reference = await style('#module');
+    expect(reference[0]).toMatch(/^rgb\(/);
+    expect(await style('#status')).toEqual(reference);
+    expect(await style('#alert')).toEqual(reference);
+    await expect(page.locator('#plain')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    await expect(page.locator('#plain')).toHaveCSS('border-top-width', '0px');
+    const title = id => page.locator(`${id} strong`).evaluate(el => getComputedStyle(el).color);
+    expect(await title('#status')).toBe(await title('#module'));
+  }
+});
