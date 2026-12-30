@@ -1,0 +1,26 @@
+.content-editor { display: flex; flex-direction: column; height: 100%; min-height: var(--md-svenps-min-height, 18rem); }
+.content-editor > [data-editor-mount] { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.content-editor > [data-editor-label] { display: block; margin-bottom: .5rem; font-weight: 600; }
+.md-svenps-toolbar, .md-svenps-table-tools { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .5rem; }
+.md-svenps-table-tools[hidden] { display: none; }
+.md-svenps-toolbar button, .md-svenps-table-tools button { margin-bottom: 0; padding: .35rem .65rem; }
+.md-svenps-table-tools button { font-size: .875rem; }
+.md-svenps-toolbar button svg { width: 1.1em; height: 1.1em; vertical-align: -.15em; }
+.md-svenps-surface { flex: 1; min-height: var(--md-svenps-surface-min-height, 0); max-height: var(--md-svenps-max-height, none); overflow: auto; border: 1px solid var(--mini-border); border-radius: var(--mini-radius); }
+.md-svenps-surface[data-save-state="saved"] { border-color: var(--md-svenps-saved-color, #2e8540); }
+.md-svenps-surface[data-save-state="unsaved"] { border-color: var(--md-svenps-unsaved-color, #d97706); }
+.md-svenps-surface .ProseMirror { min-height: var(--md-svenps-surface-min-height, 100%); padding: .75rem; white-space: pre-wrap; overflow-wrap: break-word; }
+.md-svenps-surface .ProseMirror li { white-space: normal; }
+.md-svenps-surface .ProseMirror img.ProseMirror-selectednode { outline: auto; }
+.md-svenps-surface .ProseMirror-separator { display: inline !important; border: none !important; margin: 0 !important; width: 0 !important; height: 0 !important; }
+.md-svenps-surface table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.md-svenps-surface td, .md-svenps-surface th { position: relative; vertical-align: top; padding: .5rem; border: 1px solid var(--mini-border); overflow-wrap: anywhere; }
+.md-svenps-surface th { background: var(--mini-surface-alt); font-weight: 600; }
+.md-svenps-surface td > p, .md-svenps-surface th > p { margin: 0; }
+.md-svenps-surface .selectedCell::after { position: absolute; inset: 0; z-index: 2; content: ''; background: color-mix(in srgb, var(--mini-primary, #008fb6) 20%, transparent); pointer-events: none; }
+.md-svenps-surface .ProseMirror .tableWrapper { overflow-x: auto; }
+.content-editor > [role="status"] { display: block; min-height: 1.5rem; margin-top: .5rem; }
+.content-editor > [data-editor-error] { color: var(--mini-error); }
+.content-editor > [data-editor-fallback] { padding: .75rem; border: 1px solid var(--mini-border); border-radius: var(--mini-radius); overflow-x: auto; }
+.markdown-content img, .content-editor img { max-width: 100%; height: auto; }
+.markdown-content > :last-child { margin-bottom: 0; }
