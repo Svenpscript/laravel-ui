@@ -82,6 +82,8 @@ Eigen presets of een uploadroute stel je in na:
 php artisan vendor:publish --tag=ui-config
 ```
 
+De gebruiker kan het tekstveld vergroten met de hoek rechtsonder.
+
 ## Een update uitbrengen
 
 1. Pas de broncode aan in `minicss/` of `editor/`.

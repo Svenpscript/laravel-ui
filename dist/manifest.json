@@ -1,7 +1,7 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "files": {
-    "editor/editor.css": "043448bbd722",
+    "editor/editor.css": "cb62b0e2040f",
     "editor/editor.js": "481dadca052b",
     "minicss/minicss.js": "fe3633c855ee",
     "minicss/minicss.min.css": "6272483b408c",

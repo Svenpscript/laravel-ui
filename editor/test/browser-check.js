@@ -50,6 +50,28 @@ try {
     await expect(surface).toHaveCSS('outline-width', '3px');
     await expect(editor).toHaveCSS('outline-style', 'none');
     console.log('PASS: editable area fills the frame and the frame shows the focus ring');
+    // Vergroten met de hoek rechtsonder, ook voorbij de maximale hoogte die een app instelt.
+    await page.evaluate(() => {
+        document.querySelector('.content-editor').style.setProperty('--md-svenps-max-height', '10rem');
+        document.querySelector('.editor-frame').style.height = 'auto';
+    });
+    const small = await surface.boundingBox();
+    await page.mouse.move(small.x + small.width - 4, small.y + small.height - 4);
+    await page.mouse.down();
+    await page.mouse.move(small.x + small.width - 4, small.y + small.height + 296, { steps: 10 });
+    await page.mouse.up();
+    const large = await surface.boundingBox();
+    assert.ok(small.height <= 161 && Math.abs(large.height - small.height - 300) < 10, `Vergroten: ${small.height} -> ${large.height}`);
+    const status = await page.getByRole('status').boundingBox();
+    assert.ok(status.y >= large.y + large.height, 'De statusregel hoort onder het vergrote veld');
+    // In een kader met vaste hoogte blijft het veld binnen dat kader.
+    await page.evaluate(() => document.querySelector('.editor-frame').style.removeProperty('height'));
+    assert.ok(await page.evaluate(() => document.querySelector('.content-editor').getBoundingClientRect().bottom >= document.querySelector('[role=status]').getBoundingClientRect().bottom), 'De editor hoort in het kader te passen');
+    await page.evaluate(() => {
+        document.querySelector('.content-editor').style.removeProperty('--md-svenps-max-height');
+        document.querySelector('.md-svenps-surface').removeAttribute('style');
+    });
+    console.log('PASS: resizing the editor, also beyond the maximum height');
     await editor.click();
     await page.keyboard.press('Control+Home');
     await page.getByRole('button', { name: 'Kop 2', exact: true }).click();

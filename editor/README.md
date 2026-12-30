@@ -125,5 +125,6 @@ roots receive unique label/status IDs. Clone unmounted template roots, rather
 than already rendered editor DOM.
 
 Use CSS variables `--md-svenps-min-height`, `--md-svenps-surface-min-height` and
-`--md-svenps-max-height` for host-specific editor dimensions. Load the
+`--md-svenps-max-height` for host-specific editor dimensions. Users can drag the
+bottom right corner to resize the editor, also beyond the maximum height. Load the
 editor stylesheet after minicss. No extra host lifecycle script is needed.

@@ -6,7 +6,9 @@
 .md-svenps-toolbar button, .md-svenps-table-tools button { margin-bottom: 0; padding: .35rem .65rem; }
 .md-svenps-table-tools button { font-size: .875rem; }
 .md-svenps-toolbar button svg { width: 1.1em; height: 1.1em; vertical-align: -.15em; }
-.md-svenps-surface { display: flex; flex-direction: column; flex: 1; min-height: var(--md-svenps-surface-min-height, 0); max-height: var(--md-svenps-max-height, none); overflow: auto; border: 1px solid var(--mini-border); border-radius: var(--mini-radius); }
+.md-svenps-surface { display: flex; flex-direction: column; flex: 1 1 auto; resize: vertical; min-height: var(--md-svenps-surface-min-height, 0); max-height: var(--md-svenps-max-height, none); overflow: auto; border: 1px solid var(--mini-border); border-radius: var(--mini-radius); }
+/* Wie het veld zelf vergroot, krijgt van de browser een inline hoogte. Die gaat boven de maximale hoogte van de app. */
+.md-svenps-surface[style*="height"] { max-height: none; }
 .md-svenps-surface[data-save-state="saved"] { border-color: var(--md-svenps-saved-color, #2e8540); }
 .md-svenps-surface[data-save-state="unsaved"] { border-color: var(--md-svenps-unsaved-color, #d97706); }
 .md-svenps-surface .ProseMirror { flex: 1 0 auto; min-height: var(--md-svenps-surface-min-height, 0); min-width: 0; padding: .75rem; white-space: pre-wrap; overflow-wrap: break-word; }
