@@ -74,6 +74,8 @@ De waarde is Markdown. Controleer ze altijd ook op de server en zet ze veilig om
 | `showError` | Validatiefout onder het veld tonen |
 | `options` | Andere opties van de editor, zoals `internalLinks` |
 
+Heeft een app eigen opmaak rond de editor, zet dan `<x-ui::editor-script />` in dat component. Dat laadt alleen het script, één keer per pagina.
+
 Eigen presets of een uploadroute stel je in na:
 
 ```sh

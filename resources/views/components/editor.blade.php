@@ -34,11 +34,7 @@
         ...$options,
     ], fn ($option) => $option !== null);
 @endphp
-@once
-    @push('ui-editor')
-        <script src="{{ $ui->asset('editor/editor.js') }}" defer></script>
-    @endpush
-@endonce
+<x-ui::editor-script />
 <div {{ $attributes->class(['content-editor']) }} id="{{ $editorId }}-editor" data-content-editor="{{ json_encode($editorOptions, JSON_THROW_ON_ERROR) }}">
     @if ($label)
         <label data-editor-label @if ($hideLabel) class="sr-only" @endif>{{ $label }}</label>
