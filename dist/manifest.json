@@ -1,0 +1,18 @@
+{
+  "version": "1.0.0",
+  "files": {
+    "editor/editor.css": "043448bbd722",
+    "editor/editor.js": "481dadca052b",
+    "minicss/minicss.js": "fe3633c855ee",
+    "minicss/minicss.min.css": "6272483b408c",
+    "minicss/modules/aside.js": "a6e353b1d91a",
+    "minicss/modules/colors.js": "c2acd53070fb",
+    "minicss/modules/dialog.js": "9ce6e2c860bb",
+    "minicss/modules/focus.js": "02d93483f336",
+    "minicss/modules/forms.js": "656c719af227",
+    "minicss/modules/navigation.js": "9752b83af3c4",
+    "minicss/modules/notifications.js": "76a663ae1504",
+    "minicss/modules/theme.js": "e87630d05d72",
+    "minicss/theme-init.js": "bc04bef9281d"
+  }
+}

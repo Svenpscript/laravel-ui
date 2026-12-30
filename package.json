@@ -1,0 +1,14 @@
+{
+  "name": "laravel-ui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "minicss en de md-svenps-ui-editor voor Laravel",
+  "license": "MIT",
+  "scripts": {
+    "setup": "npm ci --prefix minicss && npm ci --prefix editor",
+    "build": "npm run build --prefix minicss && npm run build --prefix editor && node scripts/assemble.mjs",
+    "test": "npm test --prefix minicss && npm test --prefix editor",
+    "test:browser": "npm run test:browser --prefix editor && npm run test:browser --prefix minicss"
+  }
+}

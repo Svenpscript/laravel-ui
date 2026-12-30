@@ -1,0 +1,30 @@
+{
+    "name": "svenps/laravel-ui",
+    "description": "minicss en de md-svenps-ui-editor voor Laravel",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.3",
+        "illuminate/console": "^13.0",
+        "illuminate/filesystem": "^13.0",
+        "illuminate/support": "^13.0",
+        "illuminate/view": "^13.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^11.0",
+        "phpunit/phpunit": "^12.0"
+    },
+    "autoload": {
+        "psr-4": { "Svenps\\LaravelUi\\": "src/" }
+    },
+    "autoload-dev": {
+        "psr-4": { "Svenps\\LaravelUi\\Tests\\": "tests/" }
+    },
+    "extra": {
+        "laravel": {
+            "providers": ["Svenps\\LaravelUi\\UiServiceProvider"]
+        }
+    },
+    "scripts": { "test": "phpunit" },
+    "config": { "sort-packages": true }
+}
