@@ -1,0 +1,11 @@
+* text=auto eol=lf
+
+# Composer haalt alleen op wat een app nodig heeft; de broncode blijft in de repo.
+/minicss export-ignore
+/editor export-ignore
+/scripts export-ignore
+/tests export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/package.json export-ignore
+/phpunit.xml export-ignore

@@ -41,6 +41,15 @@ try {
     const surface = page.locator('.md-svenps-surface');
     await expect(surface).toHaveAttribute('data-save-state', 'saved');
     await expect(surface).toHaveCSS('border-top-color', 'rgb(46, 133, 64)');
+    // Het bewerkbare vlak vult het kader, dus een klik onder de tekst zet de focus op de editor.
+    const frame = await surface.boundingBox();
+    await page.mouse.click(frame.x + frame.width / 2, frame.y + frame.height - 6);
+    await expect(editor).toBeFocused();
+    await page.keyboard.press('Shift');
+    await expect(surface).toHaveCSS('outline-style', 'solid');
+    await expect(surface).toHaveCSS('outline-width', '3px');
+    await expect(editor).toHaveCSS('outline-style', 'none');
+    console.log('PASS: editable area fills the frame and the frame shows the focus ring');
     await editor.click();
     await page.keyboard.press('Control+Home');
     await page.getByRole('button', { name: 'Kop 2', exact: true }).click();

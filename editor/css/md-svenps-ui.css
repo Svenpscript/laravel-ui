@@ -6,10 +6,13 @@
 .md-svenps-toolbar button, .md-svenps-table-tools button { margin-bottom: 0; padding: .35rem .65rem; }
 .md-svenps-table-tools button { font-size: .875rem; }
 .md-svenps-toolbar button svg { width: 1.1em; height: 1.1em; vertical-align: -.15em; }
-.md-svenps-surface { flex: 1; min-height: var(--md-svenps-surface-min-height, 0); max-height: var(--md-svenps-max-height, none); overflow: auto; border: 1px solid var(--mini-border); border-radius: var(--mini-radius); }
+.md-svenps-surface { display: flex; flex-direction: column; flex: 1; min-height: var(--md-svenps-surface-min-height, 0); max-height: var(--md-svenps-max-height, none); overflow: auto; border: 1px solid var(--mini-border); border-radius: var(--mini-radius); }
 .md-svenps-surface[data-save-state="saved"] { border-color: var(--md-svenps-saved-color, #2e8540); }
 .md-svenps-surface[data-save-state="unsaved"] { border-color: var(--md-svenps-unsaved-color, #d97706); }
-.md-svenps-surface .ProseMirror { min-height: var(--md-svenps-surface-min-height, 100%); padding: .75rem; white-space: pre-wrap; overflow-wrap: break-word; }
+.md-svenps-surface .ProseMirror { flex: 1 0 auto; min-height: var(--md-svenps-surface-min-height, 0); min-width: 0; padding: .75rem; white-space: pre-wrap; overflow-wrap: break-word; }
+/* Het kader knipt de focusrand van het bewerkbare vlak af: toon ze op het kader zelf. Werkt ook zonder minicss. */
+.md-svenps-surface .ProseMirror:focus-visible { outline: none; box-shadow: none; }
+.md-svenps-surface:has(> .ProseMirror:focus-visible) { outline: 3px solid var(--md-svenps-focus-color, var(--mini-focus, #4c9ffe)); outline-offset: 3px; }
 .md-svenps-surface .ProseMirror li { white-space: normal; }
 .md-svenps-surface .ProseMirror img.ProseMirror-selectednode { outline: auto; }
 .md-svenps-surface .ProseMirror-separator { display: inline !important; border: none !important; margin: 0 !important; width: 0 !important; height: 0 !important; }

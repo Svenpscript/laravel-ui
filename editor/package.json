@@ -3,23 +3,23 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "esbuild js/content-editor.js --bundle --format=iife --target=es2020 --minify --legal-comments=inline --outfile=js/md-svenps-ui.bundle.js",
+    "build": "esbuild js/content-editor.js --bundle --format=iife --target=es2020 --minify --legal-comments=inline --metafile=meta.json --outfile=js/md-svenps-ui.bundle.js",
     "test": "node --test test/editor.test.js",
     "test:browser": "node test/browser-check.js"
   },
   "devDependencies": {
     "@playwright/test": "1.59.1",
     "esbuild": "0.25.5",
-    "markdown-it": "14.1.0",
-    "prosemirror-commands": "1.7.1",
-    "prosemirror-history": "1.4.1",
+    "markdown-it": "14.5.0",
+    "prosemirror-commands": "1.7.3",
+    "prosemirror-history": "1.5.3",
     "prosemirror-keymap": "1.2.3",
-    "prosemirror-markdown": "1.13.2",
-    "prosemirror-model": "1.25.0",
-    "prosemirror-schema-list": "1.5.1",
-    "prosemirror-state": "1.4.3",
-    "prosemirror-tables": "1.7.1",
-    "prosemirror-transform": "1.10.4",
-    "prosemirror-view": "1.39.1"
+    "prosemirror-markdown": "1.14.3",
+    "prosemirror-model": "1.26.0",
+    "prosemirror-schema-list": "1.6.1",
+    "prosemirror-state": "1.4.4",
+    "prosemirror-tables": "1.8.5",
+    "prosemirror-transform": "1.14.0",
+    "prosemirror-view": "1.43.1"
   }
 }
